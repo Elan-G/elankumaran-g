@@ -1,46 +1,553 @@
 <!DOCTYPE html>
-<html lang="en">
-    
+<html lang="en" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
-    <title>ELAN</title>
-    <link rel="icon" href="logo.png"
-        type="image/x-icon" />
-</head>
-<body>
-    <header>
-        <a href="mai.jpg " class="logo">Elan</a>
-        <img src="" alt="" style="max-width: 100%; height: auto;">
+    <title>Elan Kumaran - Full-Stack Developer & Digital Strategist</title>
 
-        <nav>
-            <a href="index.html" class="active"> Home</a>
-            <a href="Project storage (2).pdf">Project</a>
-            <a href="#" >Skills</a>
-            <a href="#" >Education</a>
-            <a href="#" >Experience</a>
-            <a href="#" >Contact</a>
-            
-        </nav>
-    </header>
-    <section class="home">
-        <div class="home-img">
-            <img src="main.png" alt="" style=" width: 175px;;">
-        </div>
-        <div class="home-content">
-            <h1>Hi, It's <span>Elan</span></h1>
-            <h3 class="typing-text">I'm a <span></span></h3>
-            <p>I am a certified test engineer with expertise in quality assurance and software testing. Proficient in Oracle SQL, I efficiently manage and manipulate data while ensuring database integrity. Additionally, my skills in HTML and CSS allow me to contribute to front-end development, creating responsive web interfaces. I am dedicated to delivering high-quality software solutions.</p>
-            <div class="social-icons">
-                <a href="https://www.linkedin.com/in/elan-kumaran-g/"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://github.com/Elan-G"><i class="fa-brands fa-github"></i></a>
-                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
-                <a href="https://www.instagram.com/elankumaran_g?igsh=ZXZhY25vcXFqZ3B5"><i class="fa-brands fa-instagram"></i></a>
+    <!-- 1. Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 2. Load Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- 3. Load Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- 4. Favicon from your uploaded logo.png -->
+    <link rel="icon" href="logo.png" type="image/x-icon" />
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #e5e7eb;
+            overflow-x: hidden;
+            /* Prevent horizontal scroll */
+        }
+        /* Premium Text Gradient */
+        
+        .text-gradient {
+            background: linear-gradient(to right, #ec4899, #d946ef, #ef4444);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Animated Gradient for buttons and borders */
+        
+        @keyframes gradient-pan {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        .animate-gradient-pan {
+            background-size: 200% 200%;
+            animation: gradient-pan 3s ease infinite;
+        }
+        /* Particles.js container */
+        
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            /* Behind the content */
+        }
+        /* Custom shadow for profile picture */
+        
+        .profile-shadow {
+            filter: drop-shadow(0 0 35px rgba(225, 29, 72, 0.5));
+        }
+        /* Custom shadow for project cards */
+        
+        .project-card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(225, 29, 72, 0.0);
+            /* Transparent border */
+            transition: all 0.3s ease-in-out;
+        }
+        
+        .project-card-shadow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(225, 29, 72, 0.2), 0 10px 10px -5px rgba(225, 29, 72, 0.1), 0 0 0 1px rgba(225, 29, 72, 0.7);
+            /* Visible border on hover */
+        }
+        /* Typing Animation */
+        
+        .typing-container {
+            font-size: 2.25rem;
+            /* text-4xl */
+            line-height: 2.5rem;
+            font-weight: 700;
+            /* font-bold */
+            margin-bottom: 1rem;
+            /* mb-4 */
+        }
+        
+        .typing-text {
+            color: #ec4899;
+            /* pink-500 */
+        }
+        
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 2.5rem;
+            background-color: #ec4899;
+            animation: blink 0.7s infinite;
+        }
+        
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- ===== HEADER ===== -->
+    <header class="fixed top-0 left-0 w-full bg-black/70 backdrop-blur-md z-50 border-b border-gray-800">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="#home" class="block" aria-label="Elan Home">
+                <!-- **LOGO EDITED HERE** Added rounded-full and object-cover -->
+                <img src="logo.png" alt="Elan Logo" class="h-12 w-12 md:h-14 md:w-14 rounded-full object-cover transition-all duration-300 hover:opacity-80" style="filter: drop-shadow(0 0 8px rgba(225, 29, 72, 0.6));">
+            </a>
+            <div class="hidden md:flex space-x-8" id="desktop-menu">
+                <a href="#home" class="text-lg text-rose-500 font-bold transition duration-300">Home</a>
+                <a href="our_process.html" class="text-lg text-gray-300 hover:text-rose-500 transition duration-300">Our Process</a>
+                <a href="#projects" class="text-lg text-gray-300 hover:text-rose-500 transition duration-300">Projects</a>
+                <a href="#skills" class="text-lg text-gray-300 hover:text-rose-500 transition duration-300">Skills</a>
+                <a href="contact.html" class="text-lg text-gray-300 hover:text-rose-500 transition duration-300">Contact</a>
             </div>
-            <a href="https://docs.google.com/document/d/e/2PACX-1vTnyp7rXE8Bd8Vy5NnYefpq161cqU7leu4kFO-oG2KEzG4PBPpCpUOKc95OAXyYChbjEU-YrlpWtKHQ/pub" class="btn">prepare me</a>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-300 focus:outline-none">
+                <i class="fa-solid fa-bars text-3xl"></i>
+            </button>
+        </nav>
+        <!-- Mobile Menu (collapsible) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-900/90 backdrop-blur-lg">
+            <a href="#home" class="block text-center text-lg text-rose-500 font-bold py-3 border-b border-gray-700 hover:bg-rose-600 transition duration-300">Home</a>
+            <a href="our_process.html" class="block text-center text-lg text-gray-200 py-3 border-b border-gray-700 hover:bg-rose-600 transition duration-300">Our Process</a>
+            <a href="#projects" class="block text-center text-lg text-gray-200 py-3 border-b border-gray-700 hover:bg-rose-600 transition duration-300">Projects</a>
+            <a href="#skills" class="block text-center text-lg text-gray-200 py-3 border-b border-gray-700 hover:bg-rose-600 transition duration-300">Skills</a>
+            <a href="contact.html" class="block text-center text-lg text-gray-200 py-3 hover:bg-rose-600 transition duration-300">Contact</a>
         </div>
-    </section>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main>
+
+        <!-- ===== HERO SECTION ===== -->
+        <section id="home" class="min-h-screen flex items-center justify-center relative py-20 md:py-0 overflow-hidden" style="background: radial-gradient(circle at 50% 50%, rgba(30, 27, 75, 0.4), #0a0a0a 70%)">
+            <!-- This is the container for the particles.js animation -->
+            <div id="particles-js" class="absolute inset-0 z-0"></div>
+
+            <div class="container mx-auto px-6 flex flex-col-reverse md:flex-row items-center justify-between gap-12 z-10 relative">
+
+                <!-- Left Content: Text & CTA -->
+                <div class="md:w-1/2 text-center md:text-left">
+                    <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight">
+                        Hi, I'm <span class="text-gradient">Elan</span>
+                    </h1>
+                    <div class="typing-container mt-4">
+                        I am a <span id="typing-text" class="typing-text"></span><span class="typing-cursor"></span>
+                    </div>
+                    <p class="text-lg text-gray-300 max-w-lg mx-auto md:mx-0 leading-relaxed">
+                        I am a Full-Stack Developer and digital strategist focused on engineering high-quality, professional solutions. From complex AI-powered platforms to "zero-cost" backends, I build the tools to take your business to the next level.
+                    </p>
+
+                    <!-- **NEW** Social Icons (Big & Centered) -->
+                    <div class="flex gap-6 justify-center md:justify-start my-8">
+                        <a href="https://www.linkedin.com/in/elan-kumaran-g/" target="_blank" aria-label="LinkedIn" class="text-gray-400 hover:text-rose-500 transition duration-300">
+                            <i class="fa-brands fa-linkedin-in text-4xl"></i>
+                        </a>
+                        <a href="https://github.com/Elan-G" target="_blank" aria-label="GitHub" class="text-gray-400 hover:text-rose-500 transition duration-300">
+                            <i class="fa-brands fa-github text-4xl"></i>
+                        </a>
+                        <a href="https://www.instagram.com/elankumaran_g?igsh=ZXZhY25vcXFqZ3B5" target="_blank" aria-label="Instagram" class="text-gray-400 hover:text-rose-500 transition duration-300">
+                            <i class="fa-brands fa-instagram text-4xl"></i>
+                        </a>
+                        <a href="#" target="_blank" aria-label="Twitter" class="text-gray-400 hover:text-rose-500 transition duration-300">
+                            <i class="fa-brands fa-x-twitter text-4xl"></i>
+                        </a>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#projects" class="inline-block px-8 py-4 bg-gradient-to-r from-rose-600 to-fuchsia-700 text-white font-bold text-lg rounded-lg shadow-lg hover:shadow-rose-500/50 transform hover:scale-105 transition duration-300 animate-gradient-pan">
+                            <i class="fa-solid fa-layer-group mr-2"></i> View My Work
+                        </a>
+                        <a href="#contact" class="inline-block px-8 py-4 bg-gray-700 text-gray-200 font-bold text-lg rounded-lg hover:bg-gray-600 transform hover:scale-105 transition duration-300">
+                            <i class="fa-solid fa-paper-plane mr-2"></i> Get in Touch
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Content: Image -->
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <img src="main.png" alt="Elan Kumaran" class="w-64 h-64 md:w-80 md:h-80 rounded-full object-cover border-8 border-gray-800 profile-shadow">
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== PROJECTS SECTION ===== -->
+        <section id="projects" class="py-24 bg-gray-900/50">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-center text-white mb-6">
+                    Featured <span class="text-gradient">Projects</span>
+                </h2>
+                <p class="text-lg text-gray-400 text-center max-w-3xl mx-auto mb-16">
+                    Here are some of the complex, professional solutions I've engineered for clients.
+                </p>
+
+                <!-- Project Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+                    <!-- Project 1: ELANVERSE -->
+                    <div class="bg-gray-800 rounded-2xl overflow-hidden project-card-shadow flex flex-col">
+                        <div class="p-8 flex-grow">
+                            <div class="flex items-center justify-between mb-4">
+                                <i class="fa-solid fa-meteor text-indigo-500 text-4xl"></i>
+                                <!-- **UPDATED** Tag to Coming Soon -->
+                                <span class="bg-indigo-600/20 text-indigo-300 text-xs font-semibold px-3 py-1 rounded-full">Coming Soon</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-3">ELANVERSE</h3>
+                            <p class="text-gray-300 mb-6 flex-grow">A cinematic storytelling platform. Features a full creator suite (login, dashboard, rich-text editor) with AI writing assistance and a public library, all built on Firebase.</p>
+                        </div>
+                        <div class="p-8 bg-gray-800 border-t border-gray-700/50 flex flex-wrap gap-2">
+                            <!-- **UPDATED** Button to In Concept -->
+                            <a href="#" class="project-button bg-gray-700 text-gray-300"><i class="fa-solid fa-lightbulb mr-2"></i>In Concept</a>
+                            <a href="#" class="project-button bg-gray-700 text-gray-300"><i class="fa-brands fa-github mr-2"></i>View Code</a>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: SASS Dharmapuri -->
+                    <div class="bg-gray-800 rounded-2xl overflow-hidden project-card-shadow flex flex-col">
+                        <div class="p-8 flex-grow">
+                            <div class="flex items-center justify-between mb-4">
+                                <i class="fa-solid fa-people-group text-rose-500 text-4xl"></i>
+                                <span class="bg-rose-600/20 text-rose-300 text-xs font-semibold px-3 py-1 rounded-full">Full-Stack CMS</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-3">SASS Dharmapuri Portal</h3>
+                            <p class="text-gray-300 mb-6 flex-grow">A dynamic, "zero-cost" 6-language web portal for a non-profit. I built a custom Firebase CMS from scratch to manage 450+ members, events, and galleries.</p>
+                        </div>
+                        <div class="p-8 bg-gray-800 border-t border-gray-700/50 flex flex-wrap gap-2">
+                            <a href="#" class="project-button bg-gray-700 text-gray-300"><i class="fa-solid fa-hourglass-half mr-2"></i>In Deployment</a>
+                            <a href="#" class="project-button bg-gray-700 text-gray-300"><i class="fa-brands fa-github mr-2"></i>View Code</a>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: R.N. HariBuilders -->
+                    <div class="bg-gray-800 rounded-2xl overflow-hidden project-card-shadow flex flex-col">
+                        <div class="p-8 flex-grow">
+                            <div class="flex items-center justify-between mb-4">
+                                <i class="fa-solid fa-helmet-safety text-orange-500 text-4xl"></i>
+                                <span class="bg-orange-600/20 text-orange-300 text-xs font-semibold px-3 py-1 rounded-full">Custom CMS</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-3">R.N. HariBuilders</h3>
+                            <p class="text-gray-300 mb-6 flex-grow">A professional business website and admin panel. Solved budget constraints by engineering a "zero-cost" backend using Firebase and Cloudinary for media uploads.</p>
+                        </div>
+                        <div class="p-8 bg-gray-800 border-t border-gray-700/50 flex flex-wrap gap-2">
+                            <a href="https://rnharibuilder.in/" target="_blank" class="project-button bg-orange-600 text-white"><i class="fa-solid fa-arrow-up-right-from-square mr-2"></i>Live Demo</a>
+                            <a href="#" class="project-button bg-gray-700 text-gray-300"><i class="fa-brands fa-github mr-2"></i>View Code</a>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: Personal Budget Tracker -->
+                    <div class="bg-gray-800 rounded-2xl overflow-hidden project-card-shadow flex flex-col">
+                        <div class="p-8 flex-grow">
+                            <div class="flex items-center justify-between mb-4">
+                                <i class="fa-solid fa-chart-pie text-emerald-500 text-4xl"></i>
+                                <span class="bg-emerald-600/20 text-emerald-300 text-xs font-semibold px-3 py-1 rounded-full">Web App</span>
+                            </div>
+                            <h3 class_container="text-2xl font-bold text-white mb-3">Budget Tracker</h3>
+                            <p class="text-gray-300 mb-6 flex-grow">A sleek web app to manage personal finances. Allows users to track income and expenses, with data visualized and stored locally. Built with vanilla JavaScript.</p>
+                        </div>
+                        <div class="p-8 bg-gray-800 border-t border-gray-700/50 flex flex-wrap gap-2">
+                            <a href="https://personal-budget-tracker-one.vercel.app/" target="_blank" class="project-button bg-emerald-600 text-white"><i class="fa-solid fa-arrow-up-right-from-square mr-2"></i>Live Demo</a>
+                            <a href="#" class="project-button bg-gray-700 text-gray-300"><i class="fa-brands fa-github mr-2"></i>View Code</a>
+                        </div>
+                    </div>
+
+                    <!-- Project 5: To-Do List -->
+                    <div class="bg-gray-800 rounded-2xl overflow-hidden project-card-shadow flex flex-col">
+                        <div class="p-8 flex-grow">
+                            <div class="flex items-center justify-between mb-4">
+                                <i class="fa-solid fa-list-check text-sky-500 text-4xl"></i>
+                                <span class="bg-sky-600/20 text-sky-300 text-xs font-semibold px-3 py-1 rounded-full">Utility App</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-3">To-Do List</h3>
+                            <p class="text-gray-300 mb-6 flex-grow">A responsive and intuitive task management application. Features dynamic task creation, editing, and completion tracking, deployed on Vercel.</p>
+                        </div>
+                        <div class="p-8 bg-gray-800 border-t border-gray-700/50 flex flex-wrap gap-2">
+                            <a href="https://to-do-list-topaz-omega-47.vercel.app/" target="_blank" class="project-button bg-sky-600 text-white"><i class="fa-solid fa-arrow-up-right-from-square mr-2"></i>Live Demo</a>
+                            <a href="#" class="project-button bg-gray-700 text-gray-300"><i class="fa-brands fa-github mr-2"></i>View Code</a>
+                        </div>
+                    </div>
+
+                    <!-- Project 6: Raven Universe (Placeholder) -->
+                    <div class="bg-gray-800 rounded-2xl overflow-hidden project-card-shadow flex flex-col">
+                        <div class="p-8 flex-grow">
+                            <div class="flex items-center justify-between mb-4">
+                                <i class="fa-solid fa-crow text-indigo-500 text-4xl"></i>
+                                <span class="bg-indigo-600/20 text-indigo-300 text-xs font-semibold px-3 py-1 rounded-full">Coming Soon</span>
+                            </div>
+                            <h3 classReadMe.md="text-2xl font-bold text-white mb-3">Raven Universe</h3>
+                            <p class="text-gray-300 mb-6 flex-grow">Our next-generation project. A deep, interactive narrative experience combining storytelling with dynamic web technologies and AI-driven content.</p>
+                        </div>
+                        <div class="p-8 bg-gray-800 border-t border-gray-700/50 flex flex-wrap gap-2">
+                            <a href="#" class="project-button bg-gray-700 text-gray-300"><i class="fa-solid fa-lightbulb mr-2"></i>In Concept</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SKILLS SECTION ===== -->
+        <section id="skills" class="py-24" style="background: radial-gradient(circle at 50% 50%, rgba(30, 27, 75, 0.2), #0a0a0a 70%)">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-center text-white mb-6">
+                    Professional <span class="text-gradient">Skillset</span>
+                </h2>
+                <p class="text-lg text-gray-400 text-center max-w-3xl mx-auto mb-16">
+                    I possess a diverse range of skills, from backend engineering to frontend design and digital strategy.
+                    <!--</This is a perfect index.html>-->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                        <!-- Skill 1: Full-Stack Development -->
+                        <div class="skill-card bg-gray-800/50 border border-gray-700 p-8 rounded-2xl text-center hover:bg-gray-800 transition duration-300">
+                            <i class="fa-solid fa-code text-rose-500 text-5xl mb-6"></i>
+                            <h3 class="text-2xl font-bold text-white mb-3">Full-Stack Development</h3>
+                            <p class="text-gray-300">Building complete applications from the database to the UI, using HTML, CSS, JavaScript, and Firebase.</p>
+                        </div>
+
+                        <!-- Skill 2: Backend & Firebase -->
+                        <div class="skill-card bg-gray-800/50 border border-gray-700 p-8 rounded-2xl text-center hover:bg-gray-800 transition duration-300">
+                            <i class="fa-solid fa-server text-fuchsia-500 text-5xl mb-6"></i>
+                            <h3 class="text-2xl font-bold text-white mb-3">Backend & Firebase</h3>
+                            <p class="text-gray-300">Engineering serverless backends, custom CMS, and secure auth/database solutions with Firebase & Firestore.</p>
+                        </div>
+
+                        <!-- Skill 3: QA & Security -->
+                        <div class="skill-card bg-gray-800/50 border border-gray-700 p-8 rounded-2xl text-center hover:bg-gray-800 transition duration-300">
+                            <i class="fa-solid fa-shield-halved text-emerald-500 text-5xl mb-6"></i>
+                            <h3 class="text-2xl font-bold text-white mb-3">QA & Security</h3>
+                            <p class="text-gray-300">Expert in Manual Testing, SQL, and Ethical Hacking principles to deliver bug-free, secure, and reliable code.</p>
+                        </div>
+
+                        <!-- Skill 4: Social Media & Strategy -->
+                        <div class="skill-card bg-gray-800/50 border border-gray-700 p-8 rounded-2xl text-center hover:bg-gray-800 transition duration-300">
+                            <i class="fa-solid fa-bullhorn text-sky-500 text-5xl mb-6"></i>
+                            <h3 class="text-2xl font-bold text-white mb-3">Social Media & Strategy</h3>
+                            <p class="text-gray-300">Managing social media and developing digital strategies to "take your business to the next level" of growth.</p>
+                        </div>
+
+                    </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT SECTION ===== -->
+        <section id="contact" class="py-24 bg-gray-900/50">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-6">
+                    Let's Build Your <span class="text-gradient">Next Project</span>
+                </h2>
+                <p class="text-lg text-gray-400 max-w-2xl mx-auto mb-10">
+                    Have an idea? Need to elevate your business? I am currently available for freelance opportunities. Let's talk.
+                </p>
+                <a href="contact.html" class="inline-block px-12 py-5 bg-gradient-to-r from-rose-600 to-fuchsia-700 text-white font-bold text-lg rounded-lg shadow-lg hover:shadow-rose-500/50 transform hover:scale-105 transition duration-300 animate-gradient-pan">
+                    <i class="fa-solid fa-envelope mr-2"></i> Hire Me Now
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="py-8 border-t border-gray-800">
+        <div class="container mx-auto px-6 text-center text-gray-500">
+            <p>&copy; 2025 Elan Kumaran. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ===== Scripts ===== -->
+    <!-- Particle.js Script -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script>
+        // This script adds the "wow" factor particles to the hero section
+        particlesJS("particles-js", {
+            "particles": {
+                "number": {
+                    "value": 80,
+                    "density": {
+                        "enable": true,
+                        "value_area": 800
+                    }
+                },
+                "color": {
+                    "value": "#e11d48"
+                }, // rose-600
+                "shape": {
+                    "type": "circle"
+                },
+                "opacity": {
+                    "value": 0.3,
+                    "random": true,
+                    "anim": {
+                        "enable": true,
+                        "speed": 1,
+                        "opacity_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "size": {
+                    "value": 3,
+                    "random": true
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#c026d3",
+                    "opacity": 0.2,
+                    "width": 1 // fuchsia-600
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 2,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": {
+                        "enable": true,
+                        "mode": "grab"
+                    },
+                    "onclick": {
+                        "enable": true,
+                        "mode": "push"
+                    },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": {
+                        "distance": 140,
+                        "line_linked": {
+                            "opacity": 0.5
+                        }
+                    },
+                    "push": {
+                        "particles_nb": 4
+                    }
+                }
+            },
+            "retina_detect": true
+        });
+    </script>
+
+    <!-- Typing Animation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const typingText = document.getElementById('typing-text');
+            const words = [
+                "Full-Stack Developer",
+                "Firebase Expert",
+                "QA & Security Pro",
+                "CMS Builder",
+                "Digital Strategist",
+                "Social Media Manager"
+            ];
+            let wordIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function type() {
+                const currentWord = words[wordIndex];
+
+                if (isDeleting) {
+                    typingText.textContent = currentWord.substring(0, charIndex--);
+                } else {
+                    typingText.textContent = currentWord.substring(0, charIndex++);
+                }
+
+                let typeSpeed = isDeleting ? 75 : 150;
+
+                if (!isDeleting && charIndex === currentWord.length) {
+                    typeSpeed = 2000; // Pause at end of word
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    wordIndex = (wordIndex + 1) % words.length;
+                    typeSpeed = 500; // Pause before new word
+                }
+
+                setTimeout(type, typeSpeed);
+            }
+
+            type();
+        });
+    </sCRIPT>
+
+    <!-- Mobile Menu Toggle Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = menuButton.querySelector('i'); // Get the icon element
+
+            menuButton.addEventListener('click', () => {
+                const isExpanded = mobileMenu.classList.toggle('hidden');
+
+                // Toggle icon class
+                if (isExpanded) {
+                    // Menu is hidden
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                } else {
+                    // Menu is visible
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-xmark');
+                }
+            });
+
+            // Optional: Close menu when a link is clicked
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    // Reset icon
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                });
+            });
+        });
+    </script>
+
 </body>
+
 </html>

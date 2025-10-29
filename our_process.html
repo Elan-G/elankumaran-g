@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Process - Elan Kumaran</title>
+
+    <!-- 1. Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 2. Load Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- 3. Load Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- 4. Favicon from your uploaded logo.png -->
+    <link rel="icon" href="logo.png" type="image/x-icon" />
+
+    <!-- 5. NEW: Load Animate on Scroll (AOS) for premium JS effects -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Re-using the same premium styles from your index.html */
+        
+        body {
+            /* ... existing code ... */
+            animation: gradient-pan 3s ease infinite;
+        }
+        /* * REMOVED the old ".timeline-item" and ".timeline-dot" styles.
+         * They are no longer needed for the new, premium layout.
+         */
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- ===== HEADER (Consistent with index.html) ===== -->
+    <header class="fixed top-0 left-0 w-full bg-black/70 backdrop-blur-md z-50 border-b border-gray-800">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="index.html#home" class="block" aria-label="Elan Home">
+                <img src="logo.png" alt="Elan Logo" class="h-12 w-12 md:h-14 md:w-14 rounded-full object-cover transition-all duration-300 hover:opacity-80" style="filter: drop-shadow(0 0 8px rgba(225, 29, 72, 0.6));">
+            </a>
+            <div class="hidden md:flex space-x-8" id="desktop-menu">
+                <a href="index.html#home" class="text-lg text-gray-300 hover:text-rose-500 transition duration-300">Home</a>
+                <a href="our_process.html" class="text-lg text-rose-500 font-bold transition duration-300">Our Process</a>
+                <!-- Current Page -->
+                <a href="index.html#projects" class="text-lg text-gray-300 hover:text-rose-500 transition duration-300">Projects</a>
+                <a href="index.html#skills" class="text-lg text-gray-300 hover:text-rose-500 transition duration-300">Skills</a>
+                <a href="contact.html" class="text-lg text-gray-300 hover:text-rose-500 transition duration-300">Contact</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-300 focus:outline-none">
+                <i class="fa-solid fa-bars text-3xl"></i>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-900/90 backdrop-blur-lg">
+            <a href="index.html#home" class="block text-center text-lg text-gray-200 py-3 border-b border-gray-700 hover:bg-rose-600 transition duration-300">Home</a>
+            <a href="our_process.html" class="block text-center text-lg text-rose-500 font-bold py-3 border-b border-gray-700 hover:bg-rose-600 transition duration-300">Our Process</a>
+            <a href="index.html#projects" class="block text-center text-lg text-gray-200 py-3 border-b border-gray-700 hover:bg-rose-600 transition duration-300">Projects</a>
+            <a href="index.html#skills" class="block text-center text-lg text-gray-200 py-3 border-b border-gray-700 hover:bg-rose-600 transition duration-300">Skills</a>
+            <a href="contact.html" class="block text-center text-lg text-gray-200 py-3 hover:bg-rose-600 transition duration-300">Contact</a>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main>
+        <!-- ===== HERO SECTION ===== -->
+        <section id="hero" class="pt-40 pb-24 relative overflow-hidden" style="background: radial-gradient(circle at 50% 50%, rgba(30, 27, 75, 0.4), #0a0a0a 70%)">
+            <div id="particles-js-hero" class="absolute inset-0 z-0"></div>
+            <!-- Particles will be loaded here -->
+            <div class="container mx-auto px-6 text-center z-10 relative">
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight">
+                    From Vision to <span class="text-gradient">Victory</span>
+                </h1>
+                <p class="text-xl text-gray-400 mt-6 max-w-3xl mx-auto leading-relaxed">
+                    We don't just build websites. We engineer digital solutions. Our process is built on a foundation of intense focus, hard work, and creative problem-solving to take your business to the next level.
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== PROCESS TIMELINE SECTION (COMPLETELY REBUILT) ===== -->
+        <section id="process" class="py-24 bg-gray-900/50">
+            <!-- Increased width for the new layout -->
+            <div class="container mx-auto px-6 max-w-6xl">
+
+                <h2 class="text-4xl md:text-5xl font-extrabold text-center text-white mb-24">
+                    Our <span class="text-gradient">Focused Workflow</span>
+                </h2>
+
+                <!-- NEW: Alternating Grid Layout -->
+
+                <!-- Step 1: Discovery & Strategy -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-24">
+                    <!-- Image Column -->
+                    <div data-aos="fade-right" data-aos-duration="800">
+                        <img src="01.discover.png" alt="Strategy & Discovery" class="rounded-xl shadow-2xl shadow-rose-900/50 w-full">
+                    </div>
+                    <!-- Text Column -->
+                    <div data-aos="fade-left" data-aos-duration="800">
+                        <h3 class="text-3xl font-bold text-white mb-3">01. Discovery & Strategy</h3>
+                        <p class="text-lg text-gray-200 leading-relaxed">
+                            We start by listening. We dive deep into your goals, your target audience, and your business challenges. This isn't just a meeting; it's a strategic analysis. We build a comprehensive blueprint before a single line of code is written.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 2: Architecture & Design -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-24">
+
+                    <!-- Text Column (Order swapped on desktop) -->
+                    <div data-aos="fade-left" data-aos-duration="800" class="md:order-2">
+                        <h3 class="text-3xl font-bold text-white mb-3">02. Architecture & Premium Design</h3>
+                        <p class="text-lg text-gray-200 leading-relaxed mb-4">
+                            This is where focus meets creativity. We architect the complex systems required for your project, like the "zero-cost" multilingual backend for the <strong class="text-rose-400">SASS Dharmapuri</strong> portal. Simultaneously,
+                            we design a "world premium" user interface that is both beautiful and intuitive.
+                        </p>
+                    </div>
+                    <!-- Image Column (Order swapped on desktop) -->
+                    <div data-aos="fade-right" data-aos-duration="800" class="md:order-1">
+                        <img src="02.design.png" alt="Architecture & Design" class="rounded-xl shadow-2xl shadow-fuchsia-900/50 w-full">
+                    </div>
+                </div>
+
+                <!-- Step 3: Focused Engineering -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-24">
+                    <!-- Image Column -->
+                    <div data-aos="fade-right" data-aos-duration="800">
+                        <img src="03.code.png" alt="Focused Engineering" class="rounded-xl shadow-2xl shadow-rose-900/50 w-full">
+                    </div>
+                    <!-- Text Column -->
+                    <div data-aos="fade-left" data-aos-duration="800">
+                        <h3 class="text-3xl font-bold text-white mb-3">03. Focused Engineering</h3>
+                        <p class="text-lg text-gray-200 leading-relaxed mb-4">
+                            Hard work is our standard. We get in the zone and build. We write clean, scalable, and secure code to bring the vision to life. This includes engineering full-stack platforms like <strong class="text-rose-400">ELANVERSE</strong>,
+                            complete with its AI-powered creator suite and secure Firebase backend.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 4: Rigorous Quality Assurance -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-24">
+                    <!-- Text Column (Order swapped on desktop) -->
+                    <div data-aos="fade-left" data-aos-duration="800" class="md:order-2">
+                        <h3 class="text-3xl font-bold text-white mb-3">04. Rigorous Quality Assurance</h3>
+                        <p class="text-lg text-gray-200 leading-relaxed">
+                            We are obsessed with quality. Leveraging a professional background in Manual Testing, Ethical Hacking, and SQL, we hunt for bugs and security flaws. We test every feature, every form, and every device to ensure your project is stable, secure, and flawless.
+                        </p>
+                    </div>
+                    <!-- Image Column (Order swapped on desktop) -->
+                    <div data-aos="fade-right" data-aos-duration="800" class="md:order-1">
+                        <img src="04.testing.png" alt="Quality Assurance" class="rounded-xl shadow-2xl shadow-fuchsia-900/50 w-full">
+                    </div>
+                </div>
+
+                <!-- Step 5: Launch & Next Level Growth -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-24">
+                    <!-- Image Column -->
+                    <div data-aos="fade-right" data-aos-duration="800">
+                        <img src="05.install.png" alt="Launch & Growth" class="rounded-xl shadow-2xl shadow-rose-900/50 w-full">
+                    </div>
+                    <!-- Text Column -->
+                    <div data-aos="fade-left" data-aos-duration="800">
+                        <h3 class="text-3xl font-bold text-white mb-3">05. Launch & Next Level Growth</h3>
+                        <p class="text-lg text-gray-200 leading-relaxed">
+                            Going live is just the beginning. We manage the deployment for a seamless launch. After, we partner with you to "take your business to theNext Level," offering social media strategy, management, and ongoing support to ensure your digital growth.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== CTA SECTION ===== -->
+        <section id="cta" class="py-24 text-center" style="background: radial-gradient(circle at 50% 50%, rgba(30, 27, 75, 0.2), #0a0a0a 70%)">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-6">
+                    See Our Process <span class="text-gradient">In Action</span>
+                </h2>
+                <p class="text-lg text-gray-200 max-w-2xl mx-auto mb-10">
+                    Our process is proven. Explore the complex projects we've engineered and see the high-quality results for yourself.
+                </p>
+                <a href="index.html#projects" class="inline-block px-10 py-5 bg-gradient-to-r from-rose-600 to-fuchsia-700 text-white font-bold text-lg rounded-lg shadow-lg hover:shadow-rose-500/50 transform hover:scale-105 transition duration-300 animate-gradient-pan">
+                    <i class="fa-solid fa-layer-group mr-2"></i> View All Projects
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER (Consistent with index.html) ===== -->
+    <footer class="py-8 border-t border-gray-800">
+        <div class="container mx-auto px-6 text-center text-gray-500">
+            <p>&copy; 2025 Elan Kumaran. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ===== Scripts ===== -->
+    <!-- Particle.js Script (using the same config as index.html) -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js-hero", {
+            "particles": {
+                "number": {
+                    "value": 80,
+                    "density": {
+                        "enable": true,
+                        "value_area": 800
+                    }
+                },
+                "color": {
+                    "value": "#e11d48"
+                },
+                "shape": {
+                    "type": "circle"
+                },
+                "opacity": {
+                    "value": 0.3,
+                    "random": true,
+                    "anim": {
+                        "enable": true,
+                        "speed": 1,
+                        "opacity_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "size": {
+                    "value": 3,
+                    "random": true
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#c026d3",
+                    "opacity": 0.2,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 2,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": {
+                        "enable": true,
+                        "mode": "grab"
+                    },
+                    "onclick": {
+                        "enable": true,
+                        "mode": "push"
+                    },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": {
+                        "distance": 140,
+                        "line_linked": {
+                            "opacity": 0.5
+                        }
+                    },
+                    "push": {
+                        "particles_nb": 4
+                    }
+                }
+            },
+            "retina_detect": true
+        });
+    </script>
+
+    <!-- NEW: Animate on Scroll (AOS) Init Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true, // Only animate once
+            offset: 100, // Trigger offset
+        });
+    </script>
+
+    <!-- Mobile Menu Toggle Script (Consistent with index.html) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = menuButton.querySelector('i');
+
+            menuButton.addEventListener('click', () => {
+                const isExpanded = mobileMenu.classList.toggle('hidden');
+                if (isExpanded) {
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                } else {
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-xmark');
+                }
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                });
+            });
+        });
+    </script>
+
+</body>
+
+</html>
